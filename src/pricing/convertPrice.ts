@@ -53,7 +53,11 @@ export function roundToNearest250(amountIqd: number): number {
 }
 
 /** Price of one cart line in IQD, rounded for display. */
+// Returns the line total in IQD, or throws an error when the quantity is not a whole number of 1 or more.
 export function lineTotalIqd(line: CartLine, rate: number): number {
+  if (!Number.isInteger(line.quantity) || line.quantity < 1) {
+    throw new Error("Quantity must be a whole number of 1 or more");
+  }
   const unitPriceIqd = roundToNearest250(line.priceUsd * rate);
   return unitPriceIqd * line.quantity;
 }
