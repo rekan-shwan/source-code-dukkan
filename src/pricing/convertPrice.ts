@@ -22,11 +22,12 @@ let cachedAt = 0;
  * Returns the USD -> IQD rate, using a 10-minute cache.
  * `now` is a timestamp in milliseconds (defaults to Date.now()).
  */
+// Returns the saved rate, or gets a new one when it is empty or 10 or more minutes old.
 export async function getRate(
   fetchRate: RateFetcher,
   now: number = Date.now()
 ): Promise<number> {
-  const ageSeconds = now / 1000 - cachedAt;
+  const ageSeconds = (now - cachedAt) / 1000;
 
   if (cachedRate !== null && ageSeconds < CACHE_TTL_SECONDS) {
     return cachedRate;
