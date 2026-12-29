@@ -43,7 +43,19 @@ describe("convertPrice", () => {
   // Example ideas: a negative quantity, a rate of 0,
   // or calling getRate again two hours later.
   // ---------------------------------------------------------------
-  it.todo("my unusual input 1");
-  it.todo("my unusual input 2");
+  it("gets a new rate after 10 minutes", async () => {
+    const start = Date.now();
+    await getRate(fakeRate(1310), start);
+    const later = start + 10 * 60 * 1000; // exactly 10 minutes later
+    expect(await getRate(fakeRate(1500), later)).toBe(1500);
+  });
+
+  it("keeps the saved rate after 9 minutes", async () => {
+    const start = Date.now();
+    await getRate(fakeRate(1310), start);
+    const later = start + 9 * 60 * 1000; // 9 minutes later
+    expect(await getRate(fakeRate(1500), later)).toBe(1310);
+  });
+
   it.todo("my unusual input 3");
 });
